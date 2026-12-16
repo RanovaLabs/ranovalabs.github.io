@@ -27,25 +27,28 @@
     --dark: #1C1B1A;
     --cream: #F5F1E8;
     --dot-dark: #E0A84A;
+    --sun: #EDB44F; --tint: #F1EBDD; --edge: #211F1A; --lift: 0 24px 50px -24px rgba(60, 42, 12, .45);
     --font-display: "Fraunces", Georgia, serif;
     --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --paper: #161514; --surface: #1F1E1C; --ink: #F2EEE5; --ink-2: #BDB7AB; --ink-3: #8F897E;
-      --rule: #2E2C29; --amber: #E0A84A; --dot: #E0A84A;
+      --paper: #15120E; --surface: #211D17; --ink: #F2EEE5; --ink-2: #BDB7AB; --ink-3: #8F897E;
+      --rule: #373026; --amber: #EDB654; --dot: #E0A84A;
+    --sun: #C8862A; --tint: #1D1914; --edge: #4A4236; --lift: 0 24px 50px -20px rgba(0, 0, 0, .75);
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --paper: #161514; --surface: #1F1E1C; --ink: #F2EEE5; --ink-2: #BDB7AB; --ink-3: #8F897E;
-    --rule: #2E2C29; --amber: #E0A84A; --dot: #E0A84A;
+    --paper: #15120E; --surface: #211D17; --ink: #F2EEE5; --ink-2: #BDB7AB; --ink-3: #8F897E;
+    --rule: #373026; --amber: #EDB654; --dot: #E0A84A;
+    --sun: #C8862A; --tint: #1D1914; --edge: #4A4236; --lift: 0 24px 50px -20px rgba(0, 0, 0, .75);
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
   p { margin: 0; }
   a { color: inherit; text-decoration-color: var(--dot); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
@@ -69,8 +72,8 @@
   .nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--dot); }
 
   /* hero */
-  .hero { padding-block: clamp(56px, 10vw, 128px) clamp(56px, 8vw, 104px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
-  .hero h1 { font-size: clamp(2.7rem, 7vw, 5.4rem); line-height: 1.0; margin-block: 18px 26px; }
+  .hero { padding-block: clamp(32px, 5vw, 64px) clamp(56px, 7vw, 96px); display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .hero h1 { font-size: clamp(2.7rem, 6.2vw, 4.9rem); line-height: 1.0; margin-block: 18px 26px; }
   .hero h1 em { font-style: normal; color: var(--amber); }
   .hero .lede { font-size: clamp(1.08rem, 1.7vw, 1.25rem); color: var(--ink-2); max-width: 44ch; }
   .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -79,9 +82,13 @@
   .btn.primary:hover { color: var(--paper); background: var(--amber); }
   .btn.ghost { border: 1px solid var(--rule); color: var(--ink); }
   .btn.ghost:hover { border-color: var(--ink-3); color: var(--ink); }
-  .hero-mark { justify-self: center; width: min(100%, 340px); aspect-ratio: 1; border-radius: 28%; background: var(--dark); color: var(--cream); display: grid; place-items: center; box-shadow: 0 30px 60px -30px rgba(33, 31, 26, .45); }
-  .hero-mark .mark { width: 50%; height: auto; }
-  .hero-mark .mark { stroke-width: 8; --mark-dot: var(--dot-dark); }
+  /* three real app screens in front of the amber dot from the logo */
+  .stage { position: relative; aspect-ratio: 1 / 1.06; width: 100%; max-width: 500px; justify-self: center; }
+  .stage::before { content: ""; position: absolute; left: 4%; right: 4%; top: 7%; aspect-ratio: 1; border-radius: 50%; background: var(--sun); }
+  .stage img { position: absolute; width: 37%; height: auto; border-radius: 22px; border: 5px solid var(--edge); background: var(--edge); box-shadow: var(--lift); }
+  .stage img:nth-child(1) { left: 3%; top: 21%; transform: rotate(-7deg); }
+  .stage img:nth-child(2) { right: 3%; top: 21%; transform: rotate(7deg); }
+  .stage img:nth-child(3) { left: 30%; top: 7%; width: 41%; }
 
   /* sections */
   section.block { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--rule); }
@@ -91,20 +98,31 @@
 
   /* apps */
   .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .app { background: var(--surface); border: 1px solid var(--rule); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
-  .app img { width: 64px; height: 64px; border-radius: 15px; display: block; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+  .app { background: var(--surface); border: 1px solid var(--rule); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; }
+  .view { --c: #E9DDBF; position: relative; height: 320px; overflow: hidden; background: var(--c); }
+  .view .phone { position: absolute; top: 36px; left: 50%; width: min(58%, 250px); height: auto; transform: translateX(-50%); border-radius: 26px; border: 6px solid #14120F; background: #14120F; box-shadow: var(--lift); }
+  .view .tv { position: absolute; top: 50%; left: 50%; width: 80%; height: auto; transform: translate(-50%, -50%); border-radius: 8px; border: 5px solid #0B0B0C; box-shadow: var(--lift); }
+  .view .full { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; }
+  .v-tally { --c: #E7CE93; } .v-chalk { --c: #F2BE3A; } .v-after { --c: #A9BCCB; } .v-mirrora { --c: #E79A78; }
+  .v-isles { --c: #8FD6BE; } .v-clogs { --c: #B9A2F2; } .v-garage { --c: #8DBAF0; }
+  .info { flex: 1; padding: 24px 28px 26px; display: flex; flex-direction: column; gap: 14px; }
+  .id { display: flex; align-items: center; gap: 14px; }
+  .id img { width: 56px; height: 56px; border-radius: 13px; display: block; flex: none; box-shadow: 0 0 0 1px rgba(128,118,98,.28); }
   .app .status { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: center; gap: 8px; }
   .app .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
   .app .status.live::before { background: #3C8A5E; }
   .app h3 { font-size: 1.45rem; line-height: 1.2; }
-  .app h3 small { display: block; font-family: var(--font-body); font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); margin-top: 4px; }
+  .app h3 small { display: block; line-height: 1.35; font-family: var(--font-body); font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); margin-top: 4px; }
   .app p { color: var(--ink-2); font-size: 16px; }
   .app .links { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; font-weight: 500; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .view { background: color-mix(in oklch, var(--c) 52%, #17120A); } :root:not([data-theme="light"]) .view .full { filter: brightness(.86); } }
+  :root[data-theme="dark"] .view { background: color-mix(in oklch, var(--c) 52%, #17120A); }
+  :root[data-theme="dark"] .view .full { filter: brightness(.86); }
 
-  /* approach */
+  /* approach: a full-width tinted band */
+  #approach { background: var(--tint); border-top: 0; box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax); }
   .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); }
-  .principles li { display: grid; gap: 10px; align-content: start; }
-  .principles .num { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--amber); }
+  .principles li { display: grid; gap: 10px; align-content: start; border-top: 3px solid var(--dot); padding-top: 18px; }
   .principles h3 { font-size: 1.3rem; }
   .principles p { color: var(--ink-2); font-size: 16px; }
   ul { list-style: none; margin: 0; padding: 0; }
@@ -117,14 +135,15 @@
   .about .body { display: grid; gap: 16px; color: var(--ink-2); }
 
   /* contact band */
-  .contact { background: var(--dark); color: var(--cream); border-radius: 28px; padding: clamp(32px, 6vw, 64px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); margin-block: clamp(56px, 8vw, 96px); }
-  .contact h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.1; }
-  .contact p { color: #BDB7AB; margin-top: 14px; max-width: 46ch; }
-  .contact .label { color: var(--dot-dark); }
-  .contact ul li { padding-block: 12px; border-top: 1px solid #34322E; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .contact ul li span { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8F897E; padding-top: 3px; }
-  .contact a { color: var(--cream); overflow-wrap: anywhere; }
-  .contact a:hover { color: var(--dot-dark); }
+  .contact { background: #E0A84A; color: #211F1A; border-radius: 28px; padding: clamp(28px, 6vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); margin-block: 0 clamp(56px, 8vw, 96px); }
+  .contact h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; }
+  .contact p { margin-top: 14px; max-width: 46ch; }
+  .contact .label { color: #211F1A; }
+  .contact ul li { padding-block: 13px; border-top: 1px solid rgba(33, 31, 26, .28); display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+  .contact ul li > span:first-child { font-size: 15px; color: #4A3A17; }
+  .contact a { color: #211F1A; text-decoration-color: currentColor; overflow-wrap: anywhere; }
+  .contact a:hover { color: #211F1A; text-decoration-thickness: 3px; }
+  .contact a:focus-visible { outline-color: #211F1A; }
 
   footer { border-top: 1px solid var(--rule); padding-block: 28px 48px; display: grid; gap: 8px; font-size: 13.5px; color: var(--ink-3); }
   footer .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -135,7 +154,9 @@
   }
   @media (max-width: 720px) {
     .hero { grid-template-columns: minmax(0, 1fr); }
-    .hero-mark { display: none; }
+    .stage { max-width: 380px; }
+    .view { height: 290px; }
+    .info { padding: 22px 20px 24px; }
     .nav a:nth-child(n+3) { display: none; }
   }
 </style>
@@ -172,7 +193,11 @@
           <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
       </div>
-      <div class="hero-mark" aria-hidden="true"><svg class="mark"><use href="#r"/></svg></div>
+      <div class="stage">
+        <img src="assets/shots/tally.webp" alt="Tally, showing a child's star balance" width="560" height="1151">
+        <img src="assets/shots/cleverclogs.webp" alt="Clever Clogs, showing the daily quest and worlds" width="560" height="1217">
+        <img src="assets/shots/numberisles.webp" alt="Number Isles, showing Pip the dragon" width="560" height="1217">
+      </div>
     </section>
 
     <section class="block" id="apps" aria-labelledby="apps-h">
@@ -182,86 +207,102 @@
       </div>
       <div class="apps">
         <article class="app">
-          <img src="assets/tally.png" alt="" width="64" height="64">
-          <div class="status live">On the App Store and Google Play</div>
-          <h3>Tally<small>Family Rewards</small></h3>
-          <p>Parents log a child's good and bad moments. Each one moves a points balance, and the points go toward goals the child is working on. Includes Kid Mode, iCloud sync and Siri.</p>
-          <div class="links">
-            <a href="https://apps.apple.com/gb/app/tally-family-rewards/id6808044470">App Store</a>
-            <a href="https://play.google.com/store/apps/details?id=com.kasunrmw.tally">Google Play</a>
-            <a href="https://ranovalabs.github.io/tally/">Website</a>
+          <div class="view v-tally"><img class="phone" src="assets/shots/tally.webp" alt="Tally home screen with a star balance and a goal" loading="lazy"></div>
+          <div class="info">
+            <div class="id"><img src="assets/tally.png" alt="" width="64" height="64"><h3>Tally<small>Family Rewards</small></h3></div>
+            <div class="status live">On the App Store and Google Play</div>
+            <p>Parents log a child's good and bad moments. Each one moves a points balance, and the points go toward goals the child is working on. Includes Kid Mode, iCloud sync and Siri.</p>
+            <div class="links">
+              <a href="https://apps.apple.com/gb/app/tally-family-rewards/id6808044470">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.kasunrmw.tally">Google Play</a>
+              <a href="https://ranovalabs.github.io/tally/">Website</a>
+            </div>
           </div>
         </article>
         <article class="app">
-          <img src="assets/chalkline.png" alt="" width="64" height="64">
-          <div class="status live">On the App Store</div>
-          <h3>Chalkline<small>Site Photo Log</small></h3>
-          <p>A job-site camera for contractors. Every photo is stamped with the job, time, address and GPS, and a whole job exports as one PDF report with a tamper-evident fingerprint on each photo.</p>
-          <div class="links">
-            <a href="https://apps.apple.com/gb/app/chalkline-site-photo-log/id6809125738">App Store</a>
-            <a href="https://ranovalabs.github.io/chalkline/">Website</a>
+          <div class="view v-chalk"><img class="phone" src="assets/shots/chalkline.webp" alt="Chalkline photo of a cracked wall, circled and stamped" loading="lazy"></div>
+          <div class="info">
+            <div class="id"><img src="assets/chalkline.png" alt="" width="64" height="64"><h3>Chalkline<small>Site Photo Log</small></h3></div>
+            <div class="status live">On the App Store</div>
+            <p>A job-site camera for contractors. Every photo is stamped with the job, time, address and GPS, and a whole job exports as one PDF report with a tamper-evident fingerprint on each photo.</p>
+            <div class="links">
+              <a href="https://apps.apple.com/gb/app/chalkline-site-photo-log/id6809125738">App Store</a>
+              <a href="https://ranovalabs.github.io/chalkline/">Website</a>
+            </div>
           </div>
         </article>
         <article class="app">
-          <img src="assets/afterwards.png" alt="" width="64" height="64">
-          <div class="status live">On the App Store</div>
-          <h3>Afterwards<small>Estate Checklist</small></h3>
-          <p>When someone dies, nobody hands you a list. Afterwards gives you fifty-two steps for settling an estate in England and Wales, in order, with every step sourced. Nothing you enter leaves your phone.</p>
-          <div class="links">
-            <a href="https://apps.apple.com/gb/app/afterwards-estate-checklist/id6816051211">App Store</a>
-            <a href="https://estateadmin.app/">Website</a>
+          <div class="view v-after"><img class="phone" src="assets/shots/afterwards.webp" alt="Afterwards checklist of steps with deadlines" loading="lazy"></div>
+          <div class="info">
+            <div class="id"><img src="assets/afterwards.png" alt="" width="64" height="64"><h3>Afterwards<small>Estate Checklist</small></h3></div>
+            <div class="status live">On the App Store</div>
+            <p>When someone dies, nobody hands you a list. Afterwards gives you fifty-two steps for settling an estate in England and Wales, in order, with every step sourced. Nothing you enter leaves your phone.</p>
+            <div class="links">
+              <a href="https://apps.apple.com/gb/app/afterwards-estate-checklist/id6816051211">App Store</a>
+              <a href="https://estateadmin.app/">Website</a>
+            </div>
           </div>
         </article>
         <article class="app">
-          <img src="assets/mirrora.png" alt="" width="64" height="64">
-          <div class="status live">On Google Play</div>
-          <h3>Mirrora<small>Screen Mirror for TV</small></h3>
-          <p>Turns an Android TV or Google TV into a screen-mirroring receiver for iPhone, iPad and Mac. Pick the TV in Control Center and your screen, photos, videos and sound appear on it. Free and open source.</p>
-          <div class="links">
-            <a href="https://play.google.com/store/apps/details?id=com.ranovalabs.mirror">Google Play</a>
-            <a href="https://ranovalabs.github.io/mirrora/">Website</a>
-            <a href="https://github.com/RanovaLabs/mirrora">Source code</a>
+          <div class="view v-mirrora"><img class="tv" src="assets/shots/mirrora.webp" alt="A video mirrored onto a TV with Mirrora" loading="lazy"></div>
+          <div class="info">
+            <div class="id"><img src="assets/mirrora.png" alt="" width="64" height="64"><h3>Mirrora<small>Screen Mirror for TV</small></h3></div>
+            <div class="status live">On Google Play</div>
+            <p>Turns an Android TV or Google TV into a screen-mirroring receiver for iPhone, iPad and Mac. Pick the TV in Control Center and your screen, photos, videos and sound appear on it. Free and open source.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=com.ranovalabs.mirror">Google Play</a>
+              <a href="https://ranovalabs.github.io/mirrora/">Website</a>
+              <a href="https://github.com/RanovaLabs/mirrora">Source code</a>
+            </div>
           </div>
         </article>
         <article class="app">
-          <img src="assets/numberisles.png" alt="" width="64" height="64">
-          <div class="status live">On the App Store and Google Play</div>
-          <h3>Number Isles<small>Kids Maths</small></h3>
-          <p>A gentle maths adventure for ages 4 to 7. Children hatch Pip the baby dragon and help it grow across five islands, from counting and number bonds to coins, clocks and shapes, then on into Starlight Skies. Daily quests, a den, dragon friends, and a weekly report for grown-ups. No ads, no purchases, no data collected.</p>
-          <div class="links">
-            <a href="https://apps.apple.com/gb/app/number-isles-kids-maths/id6827948676">App Store</a>
-            <a href="https://play.google.com/store/apps/details?id=com.ranovalabs.number_isles">Google Play</a>
-            <a href="https://ranovalabs.github.io/numberisles/">Website</a>
+          <div class="view v-isles"><img class="phone" src="assets/shots/numberisles.webp" alt="Number Isles home screen with Pip the dragon" loading="lazy"></div>
+          <div class="info">
+            <div class="id"><img src="assets/numberisles.png" alt="" width="64" height="64"><h3>Number Isles<small>Kids Maths</small></h3></div>
+            <div class="status live">On the App Store and Google Play</div>
+            <p>A gentle maths adventure for ages 4 to 7. Children hatch Pip the baby dragon and help it grow across five islands, from counting and number bonds to coins, clocks and shapes, then on into Starlight Skies. Daily quests, a den, dragon friends, and a weekly report for grown-ups. No ads, no purchases, no data collected.</p>
+            <div class="links">
+              <a href="https://apps.apple.com/gb/app/number-isles-kids-maths/id6827948676">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.ranovalabs.number_isles">Google Play</a>
+              <a href="https://ranovalabs.github.io/numberisles/">Website</a>
+            </div>
           </div>
         </article>
         <article class="app">
-          <img src="assets/cleverclogs.png" alt="" width="64" height="64">
-          <div class="status live">On Google Play &middot; App Store coming</div>
-          <h3>Clever Clogs<small>Year 1 to 11+ Practice</small></h3>
-          <p>Practice games from Year 1 right up to the 11+. Children raise a buddy and cheer up grumpy monsters with maths, English and reasoning questions picked for their school year, read aloud for younger children. Free for Years 1–4, with a one-off 11+ unlock. No ads, no data collected.</p>
-          <div class="links">
-            <a href="https://play.google.com/store/apps/details?id=com.kasunrmw.elevenquest">Google Play</a>
-            <a href="https://ranovalabs.github.io/cleverclogs/">Website</a>
+          <div class="view v-clogs"><img class="phone" src="assets/shots/cleverclogs.webp" alt="Clever Clogs home screen with worlds to explore" loading="lazy"></div>
+          <div class="info">
+            <div class="id"><img src="assets/cleverclogs.png" alt="" width="64" height="64"><h3>Clever Clogs<small>Year 1 to 11+ Practice</small></h3></div>
+            <div class="status live">On Google Play &middot; App Store coming</div>
+            <p>Practice games from Year 1 right up to the 11+. Children raise a buddy and cheer up grumpy monsters with maths, English and reasoning questions picked for their school year, read aloud for younger children. Free for Years 1–4, with a one-off 11+ unlock. No ads, no data collected.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=com.kasunrmw.elevenquest">Google Play</a>
+              <a href="https://ranovalabs.github.io/cleverclogs/">Website</a>
+            </div>
           </div>
         </article>
         <article class="app">
-          <img src="assets/drivetheory.png" alt="" width="64" height="64">
-          <div class="status live">On Google Play &middot; App Store coming</div>
-          <h3>Drive Theory 3D<small>UK Theory Test</small></h3>
-          <p>Learn UK driving theory by watching it happen. Twenty-three lessons explain the Highway Code in plain English, each with a 3D animation you can pause and look around, then a mock test, hazard perception clips and a road signs quiz. In eleven languages, with read-aloud. Free, no ads, no account needed.</p>
-          <div class="links">
-            <a href="https://play.google.com/store/apps/details?id=com.ranovalabs.drivetheory">Google Play</a>
-            <a href="https://ranovalabs.github.io/drivetheory/">Website</a>
+          <div class="view"><img class="full" src="assets/shots/drivetheory.webp" alt="A learner car waiting at a roundabout in a Drive Theory 3D lesson" loading="lazy"></div>
+          <div class="info">
+            <div class="id"><img src="assets/drivetheory.png" alt="" width="64" height="64"><h3>Drive Theory 3D<small>UK Theory Test</small></h3></div>
+            <div class="status live">On Google Play &middot; App Store coming</div>
+            <p>Learn UK driving theory by watching it happen. Twenty-three lessons explain the Highway Code in plain English, each with a 3D animation you can pause and look around, then a mock test, hazard perception clips and a road signs quiz. In eleven languages, with read-aloud. Free, no ads, no account needed.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=com.ranovalabs.drivetheory">Google Play</a>
+              <a href="https://ranovalabs.github.io/drivetheory/">Website</a>
+            </div>
           </div>
         </article>
         <article class="app">
-          <img src="assets/garagekit.png" alt="" width="64" height="64">
-          <div class="status live">On Google Play &middot; App Store coming</div>
-          <h3>GarageKit<small>For Independent Garages</small></h3>
-          <p>Run your garage from your phone. Staff clock in, jobs move from booked in to collected, MOT reminders go out as ready-written messages, and customers get a clear health check report with photos. Records stay on your device unless you switch on sharing. Free, with no adverts.</p>
-          <div class="links">
-            <a href="https://play.google.com/store/apps/details?id=com.ranovalabs.garagekit">Google Play</a>
-            <a href="https://ranovalabs.github.io/garagekit/">Website</a>
+          <div class="view v-garage"><img class="phone" src="assets/shots/garagekit.webp" alt="GarageKit jobs list" loading="lazy"></div>
+          <div class="info">
+            <div class="id"><img src="assets/garagekit.png" alt="" width="64" height="64"><h3>GarageKit<small>For Independent Garages</small></h3></div>
+            <div class="status live">On Google Play &middot; App Store coming</div>
+            <p>Run your garage from your phone. Staff clock in, jobs move from booked in to collected, MOT reminders go out as ready-written messages, and customers get a clear health check report with photos. Records stay on your device unless you switch on sharing. Free, with no adverts.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=com.ranovalabs.garagekit">Google Play</a>
+              <a href="https://ranovalabs.github.io/garagekit/">Website</a>
+            </div>
           </div>
         </article>
       </div>
@@ -274,24 +315,21 @@
       </div>
       <ul class="principles">
         <li>
-          <span class="num">01</span>
           <h3>One job, done well</h3>
           <p>Each app starts from one real problem and stays focused on it. Features that don't serve that job don't ship.</p>
         </li>
         <li>
-          <span class="num">02</span>
           <h3>Careful with your data</h3>
           <p>Afterwards keeps everything on your phone. Chalkline fingerprints every photo so you can prove it hasn't been changed. Tally needs Face ID or a passcode before points are awarded. Our children's apps have no ads and collect no data.</p>
         </li>
         <li>
-          <span class="num">03</span>
           <h3>Shipped and maintained</h3>
           <p>Our apps are translated into up to twelve languages and tested before every release. Afterwards can even get factual corrections without waiting for an app update.</p>
         </li>
       </ul>
     </section>
 
-    <section class="block" id="about" aria-labelledby="about-h">
+    <section class="block" id="about" style="border-top: 0" aria-labelledby="about-h">
       <div class="about">
         <div class="head" style="margin-bottom: 0">
           <div class="label">About</div>
@@ -318,7 +356,7 @@
       </div>
       <ul>
         <li><span>Email</span><a href="mailto:ranovalabs@icloud.com">ranovalabs@icloud.com</a></li>
-        <li><span>Apps</span><span style="font-family: var(--font-body); font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--cream); padding: 0">Tally, Chalkline, Afterwards, Mirrora, Number Isles, Clever Clogs, GarageKit</span></li>
+        <li><span>Apps</span><span>Tally, Chalkline, Afterwards, Mirrora, Number Isles, Clever Clogs, GarageKit</span></li>
         <li><span>GitHub</span><a href="https://github.com/RanovaLabs">github.com/RanovaLabs</a></li>
         <li><span>Support</span><div><a href="https://ko-fi.com/kasunrmw">Ko-fi</a> · <a href="https://buymeacoffee.com/kasunrmw">Buy Me a Coffee</a> · <a href="https://www.patreon.com/kasunrmw">Patreon</a> · <a href="https://github.com/sponsors/RanovaLabs">GitHub Sponsors</a></div></li>
       </ul>
