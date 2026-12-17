@@ -88,3 +88,7 @@ code { background: var(--surface); padding: 2px 6px; border-radius: 5px; font-si
 .store { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 12px;
   background: var(--text); color: var(--bg); font-weight: 650; font-size: 15px; text-decoration: none; }
 .store:hover { background: var(--accent); color: var(--bg); }
+/* official store badges: keep them unaltered */
+.stores { align-items: center; }
+.badge { display: block; line-height: 0; }
+.badge img { height: 46px; width: auto; border: 0; border-radius: 0; }
