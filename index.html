@@ -127,6 +127,16 @@
   .principles p { color: var(--ink-2); font-size: 16px; }
   ul { list-style: none; margin: 0; padding: 0; }
 
+  /* build with us */
+  .build { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .build h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.1; margin-block: 12px 16px; }
+  .build p { color: var(--ink-2); max-width: 52ch; }
+  .build .btn { margin-top: 26px; }
+  .build li { padding-block: 18px; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+  .build li:last-child { border-bottom: 1px solid var(--rule); }
+  .build h3 { font-size: 1.3rem; }
+  .build li p { font-size: 16px; }
+
   /* about */
   .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
   .about .facts li { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 13px; border-top: 1px solid var(--rule); }
@@ -165,7 +175,7 @@
 
   @media (max-width: 900px) {
     .apps, .principles { grid-template-columns: minmax(0, 1fr); }
-    .about, .contact { grid-template-columns: minmax(0, 1fr); }
+    .about, .contact, .build { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 720px) {
     .hero { grid-template-columns: minmax(0, 1fr); }
@@ -191,6 +201,7 @@
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#apps">Apps</a>
+      <a href="#build">Services</a>
       <a href="#approach">Approach</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -325,6 +336,20 @@
       </div>
     </section>
 
+    <section class="block build" id="build" aria-labelledby="build-h">
+      <div>
+        <div class="label">Services</div>
+        <h2 id="build-h">Mobile and web apps, built for your business.</h2>
+        <p>Ranova Labs designs and develops bespoke apps for clients. We take on projects of any size, from a focused first release to a complete platform. Tell us about your requirements and we&rsquo;ll discuss how we can help.</p>
+        <a class="btn primary" href="mailto:hello@ranovalabs.co.uk?subject=Project%20enquiry">Discuss your project</a>
+      </div>
+      <ul>
+        <li><h3>Mobile apps</h3><p>Designed and developed for iPhone, iPad and Android.</p></li>
+        <li><h3>Web apps</h3><p>Responsive applications for desktop and mobile browsers.</p></li>
+        <li><h3>Projects of any scale</h3><p>From a first release to multi-user systems with accounts and shared data.</p></li>
+      </ul>
+    </section>
+
     <section class="block" id="approach" aria-labelledby="approach-h">
       <div class="head">
         <div class="label">How we build</div>
@@ -369,10 +394,10 @@
       <div>
         <div class="label">Contact</div>
         <h2 id="contact-h" style="margin-top: 12px">Say hello.</h2>
-        <p>Questions about any of our apps, press, or working together. One address covers everything.</p>
+        <p>For new projects, questions about our apps, or press enquiries, please get in touch by email.</p>
       </div>
       <ul>
-        <li><span>Email</span><a href="mailto:ranovalabs@icloud.com">ranovalabs@icloud.com</a></li>
+        <li><span>Email</span><a href="mailto:hello@ranovalabs.co.uk">hello@ranovalabs.co.uk</a></li>
         <li><span>Apps</span><span>Number Isles, Clever Clogs, Drive Theory 3D, GarageKit, Tally, Chalkline, Afterwards, Mirrora</span></li>
         <li><span>GitHub</span><a href="https://github.com/RanovaLabs">github.com/RanovaLabs</a></li>
         <li><span>Support</span><div><a href="https://ko-fi.com/kasunrmw">Ko-fi</a> · <a href="https://buymeacoffee.com/kasunrmw">Buy Me a Coffee</a> · <a href="https://www.patreon.com/kasunrmw">Patreon</a> · <a href="https://github.com/sponsors/RanovaLabs">GitHub Sponsors</a></div></li>
